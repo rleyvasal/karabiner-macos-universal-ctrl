@@ -1,4 +1,4 @@
-# Karabiner-Elements config
+# Karabiner-Elements Universal Ctrl for MacOS config
 
 Personal macOS config implementing a **PC-style "universal Ctrl" layout** — Ctrl
 behaves like it does on Windows/Linux, with context-aware exceptions for
