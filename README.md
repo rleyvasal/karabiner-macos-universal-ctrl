@@ -1,4 +1,4 @@
-# Karabiner-Elements Universal Ctrl for MacOS config
+# Karabiner-Elements MacOS Universal Ctrl config
 
 Personal macOS config implementing a **PC-style "universal Ctrl" layout** — Ctrl
 behaves like it does on Windows/Linux, with context-aware exceptions for
@@ -7,7 +7,7 @@ terminals and remote-desktop apps.
 ## What's here
 
 - `karabiner.json` — the whole config. One complex-modification rule,
-  **"Universal Ctrl layout v3"**, does everything via native
+  **"Universal Ctrl layout**, does everything via native
   `frontmost_application_*` conditions (no Hammerspoon, no external variables).
 - `assets/complex_modifications/` — rule sources shown in Karabiner's
   "Add rule" UI.
@@ -25,12 +25,11 @@ terminals and remote-desktop apps.
 - **Right-Ctrl → left-Ctrl normalization (remote apps):** RustDesk's macOS
   client drops the *right* Control usage when relaying to a Windows peer in map
   mode — Ctrl+C arrives as a bare `c`. Karabiner rewrites right-Ctrl to
-  left-Ctrl in those apps so it survives. (The companion ZMK keyboard fix emits
+  left-Ctrl in those apps so it survives. (ZMK keyboard fix emits
   left-Ctrl at the firmware level so it also works without Karabiner in the loop.)
 - **Bundle lists are duplicated inline** across ~12 manipulators and have
   drifted before — if you add an app to one context, check the others.
-- **Hammerspoon was retired** (2026-07); its old `ctrl_passthrough` variable
-  plumbing was removed. Everything is native Karabiner now.
+
 
 ## Install on a new machine
 
