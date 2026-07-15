@@ -8,7 +8,7 @@ terminals and remote-desktop apps.
 
 - `karabiner.json` — the whole config. One complex-modification rule,
   **"Universal Ctrl layout**, does everything via native
-  `frontmost_application_*` conditions (no Hammerspoon, no external variables).
+  `frontmost_application_*` conditions.
 - `assets/complex_modifications/` — rule sources shown in Karabiner's
   "Add rule" UI.
 
