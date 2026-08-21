@@ -1,10 +1,19 @@
 # Karabiner auto-generates a dated snapshot on every change — noise, not history.
 automatic_backups/
 
-# One-off manual backups (git history replaces these going forward).
+# Installer / manual backups of live configs (never commit these).
 *.bak-*
+*.bak
 karabiner.json.bak*
 
-# Old backups + retired configs archived during the 2026-07-14 cleanup.
-# Unignore this line if you'd rather keep the historical snapshot in the repo.
+# Local-only dumps that may contain machine_specific or device IDs.
+# The published karabiner.json is regenerated clean by tools/generate_universal_ctrl.py.
+local/
+*.local.json
+
+# Old backups + retired configs archived during cleanup.
 archive-*/
+
+# Python
+__pycache__/
+*.py[cod]

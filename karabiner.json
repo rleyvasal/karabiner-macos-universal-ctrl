@@ -1,1237 +1,2400 @@
 {
-    "machine_specific": {
-        "krbn-cf17620d-913d-4aa3-9bbc-63f07bf292fd": {
-            "external_editor_path": "/Applications/VSCodium.app"
-        }
-    },
-    "profiles": [
-        {
-            "complex_modifications": {
-                "rules": [
-                    {
-                        "description": "Universal Ctrl layout v3 (PC-style nav, Ctrl=Cmd, terminals + remote desktop passthrough)",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Passthrough Right Ctrl in remote desktop (force real Ctrl)",
-                                "from": {
-                                    "key_code": "right_control",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_control"
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Cmd then Ctrl = real Ctrl+Cmd (lock screen, emoji, fullscreen)",
-                                "from": {
-                                    "key_code": "left_control",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ],
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_control",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Cmd then Right Ctrl = real Ctrl+Cmd",
-                                "from": {
-                                    "key_code": "right_control",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ],
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_control",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+` / Ctrl+Shift+` = toggle / new terminal (shift passes through)",
-                                "from": {
-                                    "key_code": "grave_accent_and_tilde",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ],
-                                        "optional": [
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "grave_accent_and_tilde",
-                                        "modifiers": [
-                                            "left_control"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Alt+` = cycle windows of same app (replaces lost Cmd+`)",
-                                "from": {
-                                    "key_code": "grave_accent_and_tilde",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "grave_accent_and_tilde",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.vscodium",
-                                            "^com\\.microsoft\\.VSCode"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Ctrl+Shift+- keeps Ctrl+Shift+- (VS Code only)",
-                                "from": {
-                                    "key_code": "hyphen",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "hyphen",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.vscodium",
-                                            "^com\\.microsoft\\.VSCode"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Ctrl+Shift+Up keeps Ctrl+Shift+Up (VS Code only)",
-                                "from": {
-                                    "key_code": "up_arrow",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "up_arrow",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Shift+Tab = previous tab",
-                                "from": {
-                                    "key_code": "tab",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "tab",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Tab = next tab",
-                                "from": {
-                                    "key_code": "tab",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "tab",
-                                        "modifiers": [
-                                            "left_control"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.vscodium",
-                                            "^com\\.microsoft\\.VSCode"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Ctrl+Space = IntelliSense (VS Code only)",
-                                "from": {
-                                    "key_code": "spacebar",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "spacebar",
-                                        "modifiers": [
-                                            "left_control"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Shift+Left = select word left",
-                                "from": {
-                                    "key_code": "left_arrow",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_arrow",
-                                        "modifiers": [
-                                            "left_option",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Left = word left",
-                                "from": {
-                                    "key_code": "left_arrow",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_arrow",
-                                        "modifiers": [
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Shift+Right = select word right",
-                                "from": {
-                                    "key_code": "right_arrow",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_arrow",
-                                        "modifiers": [
-                                            "left_option",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Right = word right",
-                                "from": {
-                                    "key_code": "right_arrow",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_arrow",
-                                        "modifiers": [
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Backspace = delete word back",
-                                "from": {
-                                    "key_code": "delete_or_backspace",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "delete_or_backspace",
-                                        "modifiers": [
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Delete = delete word forward",
-                                "from": {
-                                    "key_code": "delete_forward",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "delete_forward",
-                                        "modifiers": [
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Ctrl+Shift+Home = select to doc start (not terminals/remote)",
-                                "from": {
-                                    "key_code": "home",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "up_arrow",
-                                        "modifiers": [
-                                            "left_command",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Ctrl+Home = doc start (not terminals/remote)",
-                                "from": {
-                                    "key_code": "home",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "up_arrow",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Shift+Home = select to line start (not terminals/remote)",
-                                "from": {
-                                    "key_code": "home",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_arrow",
-                                        "modifiers": [
-                                            "left_command",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Home = line start (not terminals/remote)",
-                                "from": {
-                                    "key_code": "home"
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_arrow",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Ctrl+Shift+End = select to doc end (not terminals/remote)",
-                                "from": {
-                                    "key_code": "end",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "down_arrow",
-                                        "modifiers": [
-                                            "left_command",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Ctrl+End = doc end (not terminals/remote)",
-                                "from": {
-                                    "key_code": "end",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "down_arrow",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Shift+End = select to line end (not terminals/remote)",
-                                "from": {
-                                    "key_code": "end",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_arrow",
-                                        "modifiers": [
-                                            "left_command",
-                                            "left_shift"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "End = line end (not terminals/remote)",
-                                "from": {
-                                    "key_code": "end"
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_arrow",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+PageUp = previous tab (browsers)",
-                                "from": {
-                                    "key_code": "page_up",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "page_up",
-                                        "modifiers": [
-                                            "left_control"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+PageDown = next tab (browsers)",
-                                "from": {
-                                    "key_code": "page_down",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "page_down",
-                                        "modifiers": [
-                                            "left_control"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Ctrl+Shift+Esc = Activity Monitor (task manager)",
-                                "from": {
-                                    "key_code": "escape",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "shell_command": "open -a 'Activity Monitor'"
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Alt+F4 = quit app (not remote desktop \u2014 let remote handle it)",
-                                "from": {
-                                    "key_code": "f4",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "q",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Left Ctrl = Cmd (except terminals and remote desktop)",
-                                "from": {
-                                    "key_code": "left_control",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_command"
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "description": "Right Ctrl = Cmd (except terminals and remote desktop)",
-                                "from": {
-                                    "key_code": "right_control",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_command"
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Ctrl+Shift+C = copy (local terminals only)",
-                                "from": {
-                                    "key_code": "c",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "control",
-                                            "shift"
-                                        ],
-                                        "optional": [
-                                            "caps_lock"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "c",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Ctrl+Shift+V = paste (local terminals only)",
-                                "from": {
-                                    "key_code": "v",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "control",
-                                            "shift"
-                                        ],
-                                        "optional": [
-                                            "caps_lock"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "v",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "Alt+Tab = app switcher",
-                                "from": {
-                                    "key_code": "tab",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_option"
-                                        ],
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "tab",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic",
-                                "conditions": [
-                                    {
-                                        "type": "frontmost_application_unless",
-                                        "bundle_identifiers": [
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ]
-                                    }
-                                ]
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Remote desktop: Left Cmd \u2192 Ctrl (so Universal Ctrl still interrupts remote)",
-                                "from": {
-                                    "key_code": "left_command",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_control"
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Terminal$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.",
-                                            "^net\\.kovidgoyal\\.kitty$",
-                                            "^org\\.alacritty$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^co\\.zeit\\.hyper$",
-                                            "^org\\.tabby$",
-                                            "^com\\.carriez\\.rustdesk$",
-                                            "^com\\.microsoft\\.rdc\\.",
-                                            "^com\\.teamviewer\\.",
-                                            "^com\\.anydesk\\.",
-                                            "^com\\.realvnc\\.",
-                                            "^com\\.parallels\\.desktop",
-                                            "^com\\.vmware\\.fusion",
-                                            "^org\\.virtualbox\\.app\\.",
-                                            "^com\\.citrix\\."
-                                        ],
-                                        "file_paths": [
-                                            "^/Applications/RustDesk\\.app/",
-                                            "^/Applications/Microsoft Remote Desktop\\.app/",
-                                            "^/Applications/TeamViewer\\.app/",
-                                            "^/Applications/AnyDesk\\.app/"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "description": "Remote desktop: Right Cmd \u2192 Ctrl",
-                                "from": {
-                                    "key_code": "right_command",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_control"
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    }
+  "profiles": [
+    {
+      "name": "Default profile",
+      "selected": true,
+      "complex_modifications": {
+        "rules": [
+          {
+            "description": "Universal Ctrl layout (PC-style nav, Ctrl=Cmd, terminal + remote/VM passthrough)",
+            "manipulators": [
+              {
+                "description": "Remote/VM: Right Ctrl \u2192 Left Ctrl",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_control",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
                 ]
-            },
-            "devices": [
-                {
-                    "identifiers": {
-                        "is_keyboard": true,
-                        "is_pointing_device": true,
-                        "product_id": 24926,
-                        "vendor_id": 7504
-                    },
-                    "ignore": false,
-                    "ignore_vendor_events": true
-                }
-            ],
-            "name": "Default profile",
-            "selected": true,
-            "virtual_hid_keyboard": {
-                "keyboard_type_v2": "ansi"
-            }
-        }
-    ]
+              },
+              {
+                "description": "PC row: physical Ctrl \u2192 Fn",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "fn"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: physical Right Ctrl \u2192 Fn",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_control",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "fn"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: physical Opt \u2192 Win (Cmd)",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_option",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: physical Right Opt \u2192 Win (Cmd)",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_option",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: physical Cmd \u2192 Alt (Opt)",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_option"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: physical Right Cmd \u2192 Alt (Opt)",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_command",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_option"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: Win then Ctrl(Fn) = real Ctrl+Cmd",
+                "type": "basic",
+                "from": {
+                  "key_code": "fn",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: Fn/Globe = Cmd (Ctrl position)",
+                "type": "basic",
+                "from": {
+                  "key_code": "fn",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "PC row: Fn/Globe = Ctrl in terminal/remote/VM",
+                "type": "basic",
+                "from": {
+                  "key_code": "fn",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1452,
+                        "is_keyboard": true
+                      },
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Cmd then Ctrl = real Ctrl+Cmd",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Cmd then Right Ctrl = real Ctrl+Cmd",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_control",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+` = new terminal",
+                "type": "basic",
+                "from": {
+                  "key_code": "grave_accent_and_tilde",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "grave_accent_and_tilde",
+                    "modifiers": [
+                      "left_control",
+                      "left_shift"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+` = toggle terminal",
+                "type": "basic",
+                "from": {
+                  "key_code": "grave_accent_and_tilde",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "grave_accent_and_tilde",
+                    "modifiers": [
+                      "left_control"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Alt+Shift+` = cycle windows reverse",
+                "type": "basic",
+                "from": {
+                  "key_code": "grave_accent_and_tilde",
+                  "modifiers": {
+                    "mandatory": [
+                      "option",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "grave_accent_and_tilde",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Alt+` = cycle windows of same app",
+                "type": "basic",
+                "from": {
+                  "key_code": "grave_accent_and_tilde",
+                  "modifiers": {
+                    "mandatory": [
+                      "option"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "grave_accent_and_tilde",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+- stays Ctrl+Shift+- (notebook cut cell)",
+                "type": "basic",
+                "from": {
+                  "key_code": "hyphen",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "hyphen",
+                    "modifiers": [
+                      "left_control",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Editor: Ctrl+Shift+Up stays Ctrl+Shift+Up",
+                "type": "basic",
+                "from": {
+                  "key_code": "up_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_control",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.vscodium",
+                      "^com\\.microsoft\\.VSCode",
+                      "^com\\.cursor\\.",
+                      "^com\\.todesktop\\."
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Editor: Ctrl+Shift+Down stays Ctrl+Shift+Down",
+                "type": "basic",
+                "from": {
+                  "key_code": "down_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_control",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.vscodium",
+                      "^com\\.microsoft\\.VSCode",
+                      "^com\\.cursor\\.",
+                      "^com\\.todesktop\\."
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Editor: Ctrl+Space = IntelliSense / completion",
+                "type": "basic",
+                "from": {
+                  "key_code": "spacebar",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "spacebar",
+                    "modifiers": [
+                      "left_control"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.vscodium",
+                      "^com\\.microsoft\\.VSCode",
+                      "^com\\.cursor\\.",
+                      "^com\\.todesktop\\."
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Tab = previous tab",
+                "type": "basic",
+                "from": {
+                  "key_code": "tab",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "tab",
+                    "modifiers": [
+                      "left_control",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Tab = next tab",
+                "type": "basic",
+                "from": {
+                  "key_code": "tab",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "tab",
+                    "modifiers": [
+                      "left_control"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Left = select word left",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Left = word left",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Right = select word right",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Right = word right",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Backspace = delete word back",
+                "type": "basic",
+                "from": {
+                  "key_code": "delete_or_backspace",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "delete_or_backspace",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Delete = delete word forward",
+                "type": "basic",
+                "from": {
+                  "key_code": "delete_forward",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "delete_forward",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Up = select paragraph up",
+                "type": "basic",
+                "from": {
+                  "key_code": "up_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Up = paragraph up",
+                "type": "basic",
+                "from": {
+                  "key_code": "up_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Down = select paragraph down",
+                "type": "basic",
+                "from": {
+                  "key_code": "down_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Down = paragraph down",
+                "type": "basic",
+                "from": {
+                  "key_code": "down_arrow",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Home = select to document start",
+                "type": "basic",
+                "from": {
+                  "key_code": "home",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Home = document start",
+                "type": "basic",
+                "from": {
+                  "key_code": "home",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Shift+Home = select to line start",
+                "type": "basic",
+                "from": {
+                  "key_code": "home",
+                  "modifiers": {
+                    "mandatory": [
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Home = line start",
+                "type": "basic",
+                "from": {
+                  "key_code": "home",
+                  "modifiers": {
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+End = select to document end",
+                "type": "basic",
+                "from": {
+                  "key_code": "end",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+End = document end",
+                "type": "basic",
+                "from": {
+                  "key_code": "end",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Shift+End = select to line end",
+                "type": "basic",
+                "from": {
+                  "key_code": "end",
+                  "modifiers": {
+                    "mandatory": [
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "End = line end",
+                "type": "basic",
+                "from": {
+                  "key_code": "end",
+                  "modifiers": {
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+PageUp = previous tab",
+                "type": "basic",
+                "from": {
+                  "key_code": "page_up",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "page_up",
+                    "modifiers": [
+                      "left_control"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+PageDown = next tab",
+                "type": "basic",
+                "from": {
+                  "key_code": "page_down",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "page_down",
+                    "modifiers": [
+                      "left_control"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Ctrl+Shift+Esc = Activity Monitor",
+                "type": "basic",
+                "from": {
+                  "key_code": "escape",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -a 'Activity Monitor'"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Alt+F4 = quit app",
+                "type": "basic",
+                "from": {
+                  "key_code": "f4",
+                  "modifiers": {
+                    "mandatory": [
+                      "option"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "q",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Left Ctrl = Cmd",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Right Ctrl = Cmd",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_control",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Terminal: Ctrl+Shift+C = copy",
+                "type": "basic",
+                "from": {
+                  "key_code": "c",
+                  "modifiers": {
+                    "mandatory": [
+                      "control",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "c",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Terminal: Ctrl+Shift+V = paste",
+                "type": "basic",
+                "from": {
+                  "key_code": "v",
+                  "modifiers": {
+                    "mandatory": [
+                      "control",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "v",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Alt+Shift+Tab = reverse app switcher",
+                "type": "basic",
+                "from": {
+                  "key_code": "tab",
+                  "modifiers": {
+                    "mandatory": [
+                      "option",
+                      "shift"
+                    ],
+                    "optional": [
+                      "caps_lock"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "tab",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Alt+Tab = app switcher",
+                "type": "basic",
+                "from": {
+                  "key_code": "tab",
+                  "modifiers": {
+                    "mandatory": [
+                      "option"
+                    ],
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "tab",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": [
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Terminal/remote/VM: Left Cmd \u2192 Ctrl",
+                "type": "basic",
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "Terminal/remote/VM: Right Cmd \u2192 Ctrl",
+                "type": "basic",
+                "from": {
+                  "key_code": "right_command",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^dev\\.warp\\.",
+                      "^net\\.kovidgoyal\\.kitty$",
+                      "^org\\.alacritty$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^co\\.zeit\\.hyper$",
+                      "^org\\.tabby$",
+                      "^com\\.carriez\\.rustdesk$",
+                      "^com\\.microsoft\\.rdc\\.",
+                      "^com\\.teamviewer\\.",
+                      "^com\\.anydesk\\.",
+                      "^com\\.realvnc\\.",
+                      "^com\\.parallels\\.desktop",
+                      "^com\\.vmware\\.fusion",
+                      "^org\\.virtualbox\\.app\\.",
+                      "^com\\.utmapp\\.UTM$",
+                      "^com\\.citrix\\."
+                    ],
+                    "file_paths": [
+                      "^/Applications/RustDesk\\.app/",
+                      "^/Applications/Microsoft Remote Desktop\\.app/",
+                      "^/Applications/TeamViewer\\.app/",
+                      "^/Applications/AnyDesk\\.app/"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "devices": [],
+      "virtual_hid_keyboard": {
+        "keyboard_type_v2": "ansi"
+      }
+    }
+  ]
 }
